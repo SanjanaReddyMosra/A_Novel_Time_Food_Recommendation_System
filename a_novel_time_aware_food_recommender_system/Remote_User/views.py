@@ -99,7 +99,7 @@ def Predict_Food_Recommendation_Type(request):
 
         models = []
         from sklearn.model_selection import train_test_split
-        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20)
+        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
         X_train.shape, X_test.shape, y_train.shape
 
         print("Naive Bayes")
@@ -149,7 +149,7 @@ def Predict_Food_Recommendation_Type(request):
         models.append(('logistic', reg))
 
         print("Decision Tree Classifier")
-        dtc = DecisionTreeClassifier()
+        dtc = DecisionTreeClassifier(max_depth=2)
         dtc.fit(X_train, y_train)
         dtcpredict = dtc.predict(X_test)
         print("ACCURACY")

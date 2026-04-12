@@ -134,7 +134,7 @@ def train_model(request):
 
     models = []
     from sklearn.model_selection import train_test_split
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20)
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
     X_train.shape, X_test.shape, y_train.shape
 
 
@@ -183,7 +183,7 @@ def train_model(request):
     detection_accuracy.objects.create(names="Logistic Regression", ratio=accuracy_score(y_test, y_pred) * 100)
 
     print("Decision Tree Classifier")
-    dtc = DecisionTreeClassifier()
+    dtc = DecisionTreeClassifier(max_depth=2)
     dtc.fit(X_train, y_train)
     dtcpredict = dtc.predict(X_test)
     print("ACCURACY")
