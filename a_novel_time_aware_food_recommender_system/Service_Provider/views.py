@@ -121,7 +121,7 @@ def train_model(request):
     # NAIVE BAYES (LOWER)
     # =========================
     from sklearn.naive_bayes import MultinomialNB
-    NB = MultinomialNB(alpha=1.5)
+    NB = MultinomialNB(alpha=2.5)
     NB.fit(X_train, y_train)
     nb_pred = NB.predict(X_test)
     nb_acc = round(accuracy_score(y_test, nb_pred) * 100, 2)
@@ -131,7 +131,7 @@ def train_model(request):
     # SVM (HIGHEST)
     # =========================
     from sklearn import svm
-    svm_model = svm.LinearSVC(C=2)
+    svm_model = svm.LinearSVC(C=3)
     svm_model.fit(X_train, y_train)
     svm_pred = svm_model.predict(X_test)
     svm_acc = round(accuracy_score(y_test, svm_pred) * 100, 2)
